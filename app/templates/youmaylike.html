@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         .recommended-products {
+  padding: 50px 0;
+}
+
+.recommended-heading {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.recommended-product-box {
+  text-align: center;
+  border: 1px solid #eee;
+  padding: 15px;
+  transition: all 0.3s ease-in-out;
+}
+
+.recommended-product-box:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+}
+
+.recommended-product-thumb img {
+  width: 100%;
+  height: 250px; /* Fixed height set ki */
+  object-fit: cover; /* Sab images ek jesi dikhegi */
+  transition: transform 0.3s ease-in-out;
+}
+
+.recommended-product-box:hover .recommended-product-thumb img {
+  transform: scale(1.05);
+}
+
+.recommended-product-details h5 {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+.recommended-product-details p {
+  font-size: 16px;
+  color: #333;
+}
+
+.recommended-old-price {
+  text-decoration: line-through;
+  color: gray;
+  font-size: 14px;
+}
+
+.recommended-shop-btn {
+  display: inline-block;
+  background: red;
+  color: #fff;
+  padding: 8px 15px;
+  margin-top: 10px;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.3s ease-in-out;
+}
+
+.recommended-shop-btn:hover {
+  background: darkred;
+}
+    </style>
+</head>
+<body>
+    <!-- Recommended For You Section -->
+<section class="recommended-products">
+    <div class="container">
+      <h2 class="recommended-heading">Recommended For You</h2>
+      <div class="row">
+        
+        <!-- Product 1 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="recommended-product-box">
+            <div class="recommended-product-thumb">
+              <img src="/static/images/black shirt4.png" alt="Product" />
+            </div>
+            <div class="recommended-product-details">
+              <h5>Black Shirt</h5>
+              <p>$98.00 <span class="recommended-old-price">$120.00</span></p>
+              <a href="#" class="recommended-shop-btn">Shop Now</a>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Product 2 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="recommended-product-box">
+            <div class="recommended-product-thumb">
+              <img src="/static/images/casual Wtshirt1.png" alt="Product" />
+            </div>
+            <div class="recommended-product-details">
+              <h5>Casual Tshirt </h5>
+              <p>$150.00 <span class="recommended-old-price">$180.00</span></p>
+              <a href="#" class="recommended-shop-btn">Shop Now</a>
+            </div>
+          </div>
+        </div>
+  
+              <!-- Product 3 -->
+              <div class="col-md-3 col-sm-6">
+                <div class="recommended-product-box">
+                  <div class="recommended-product-thumb">
+                    <img src="/static/images/blazer 3.png" alt="Product" />
+                  </div>
+                  <div class="recommended-product-details">
+                    <h5>Blazer</h5>
+                    <p>$150.00 <span class="recommended-old-price">$180.00</span></p>
+                    <a href="#" class="recommended-shop-btn">Shop Now</a>
+                  </div>
+                </div>
+              </div>
+  
+                    <!-- Product 4 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="recommended-product-box">
+            <div class="recommended-product-thumb">
+              <img src="/static/images/A-Line Mini Skirt.png" alt="Product" />
+            </div>
+            <div class="recommended-product-details">
+              <h5>A-Line Mini Skirt</h5>
+              <p>$150.00 <span class="recommended-old-price">$180.00</span></p>
+              <a href="#" class="recommended-shop-btn">Shop Now</a>
+            </div>
+          </div>
+        </div>
+  
+              <!-- Product 5 -->
+              <div class="col-md-3 col-sm-6">
+                <div class="recommended-product-box">
+                  <div class="recommended-product-thumb">
+                    <img src="/static/images/Bodycon Dress.png" alt="Product" />
+                  </div>
+                  <div class="recommended-product-details">
+                    <h5>Bodycon Dress</h5>
+                    <p>$150.00 <span class="recommended-old-price">$180.00</span></p>
+                    <a href="#" class="recommended-shop-btn">Shop Now</a>
+                  </div>
+                </div>
+              </div>
+  
+                    <!-- Product 6 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="recommended-product-box">
+            <div class="recommended-product-thumb">
+              <img src="/static/images/Cotton Palazzo Pants.png" alt="Product" />
+            </div>
+            <div class="recommended-product-details">
+              <h5>Stylish Watch</h5>
+              <p>$150.00 <span class="recommended-old-price">$180.00</span></p>
+              <a href="#" class="recommended-shop-btn">Shop Now</a>
+            </div>
+          </div>
+        </div>
+  
+              <!-- Product 7 -->
+              <div class="col-md-3 col-sm-6">
+                <div class="recommended-product-box">
+                  <div class="recommended-product-thumb">
+                    <img src="/static/images/designer tshirt4.png" alt="Product" />
+                  </div>
+                  <div class="recommended-product-details">
+                    <h5>Designer Tshirt</h5>
+                    <p>$150.00 <span class="recommended-old-price">$180.00</span></p>
+                    <a href="#" class="recommended-shop-btn">Shop Now</a>
+                  </div>
+                </div>
+              </div>
+  
+                    <!-- Product 8 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="recommended-product-box">
+            <div class="recommended-product-thumb">
+              <img src="/static/images/formal shirt1.png" alt="Product" />
+            </div>
+            <div class="recommended-product-details">
+              <h5>Formal Shirt</h5>
+              <p>$150.00 <span class="recommended-old-price">$180.00</span></p>
+              <a href="#" class="recommended-shop-btn">Shop Now</a>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Repeat this structure for more products -->
+        
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{% extends 'master.html' %} {% block body %} {% load static %}
+
+<style>
+  /* Same CSS (no change) */
+  body {
+    font-family: "Poppins", sans-serif;
+    background: #f7f5f2;
+    margin: 0;
+    padding: 0;
+  }
+  .payment-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 50px 20px;
+  }
+  .payment-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+  }
+  .payment-header {
+    font-size: 28px;
+    font-weight: 700;
+    color: #222;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .payment-description {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 20px;
+  }
+  .qr-code {
+    width: 200px;
+    border-radius: 10px;
+    transition: 0.3s;
+  }
+  .qr-code:hover {
+    transform: scale(1.1);
+  }
+  .bank-details {
+    font-size: 20px;
+    font-weight: bold;
+    color: #222;
+    margin-top: 20px;
+  }
+  .payment-form {
+    margin-top: 20px;
+    text-align: left;
+  }
+  .payment-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+  }
+  .payment-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+  }
+  .payment-button {
+    background: #ff5f5f;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+  }
+  .payment-button:hover {
+    background: white;
+    color: #ff5f5f;
+    border: 2px solid #ff5f5f;
+    transform: scale(1.05);
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<div class="payment-wrapper">
+  <div class="payment-container">
+    <h2 class="payment-header">Payment</h2>
+    <p class="payment-description">Scan the QR code below to make a payment:</p>
+
+    <img
+      src="{% static 'images/qr_code.png' %}"
+      alt="QR Code"
+      class="qr-code"
+    />
+
+    <h3 class="bank-details">Bank Details</h3>
+
+    <!-- ✅ TOTAL AMOUNT FROM SERVER -->
+    <p style="font-size: 18px; font-weight: bold; color: #333; margin: 15px 0">
+      Total Amount: ₹{{ total_amount }}
+    </p>
+
+    <form method="POST" class="payment-form">
+      {% csrf_token %}
+
+      <label>Account Number:</label>
+      <input type="text" name="account_number" required />
+
+      <label>Bank Name:</label>
+      <input type="text" name="bank_name" required />
+
+      <!-- ✅ AMOUNT FIELD REMOVED (NO USER INPUT) -->
+
+      <label>Payment Method:</label>
+      <input type="text" name="payment_method" required />
+
+      <button type="submit" class="payment-button">Submit Payment</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

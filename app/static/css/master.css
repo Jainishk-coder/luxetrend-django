@@ -1,0 +1,236 @@
+  /* General Styling */
+  body {
+    font-family: Arial, sans-serif;
+}
+
+/* Upper Section Styling */
+.container-fluid {
+    padding: 6px 40px; /* Height choti karne ke liye padding adjust ki */
+    font-size: 14px;
+}
+
+.container-fluid a {
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    color: black;
+    padding: 4px 8px;
+}
+
+.container-fluid a i {
+    transition: color 0.3s ease;
+}
+
+.container-fluid a:hover i {
+    color: red;
+}
+
+/* Top Bar Styling */
+.top-bar {
+    background-color: #ffffff;
+    color: #333;
+    font-size: 14px;
+    padding: 4px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Top Bar Links */
+.top-bar a {
+    color: #333;
+    text-decoration: none;
+    margin-right: 12px;
+}
+
+.top-bar a:hover {
+    color: red;
+}
+
+/* Social Icons */
+.top-bar .social-icons a {
+    margin-left: 6px;
+    font-size: 14px;
+}
+
+/* Navbar Styling */
+.container-fluid {
+    background-color: #ffffff;
+    padding: 10px 40px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Logo Styling */
+.navbar-brand {
+    font-size: 26px; /* Slightly increased */
+    font-weight: bold;
+    color: #000;
+}
+
+/* Navbar Links Styling */
+.navbar-nav .nav-link {
+    font-size: 16px; /* Increased from 15px to 16px */
+    font-weight: 600;
+    padding: 10px 14px; /* Adjusted padding */
+    color: #333;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: red;
+}
+
+/* Hover Underline Effect */
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background-color: red;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Icons Styling */
+.fas {
+    font-size: 22px; /* Slightly increased from 20px */
+    color: #333;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.fas:hover {
+    color: red;
+    transform: scale(1.2);
+}
+
+/* Cart Badge Animation */
+.badge {
+    font-size: 13px; /* Slightly increased */
+    animation: popUp 0.5s ease;
+}
+
+.logout-btn {
+  background: red;
+  color: white !important; /* Force white color */
+  padding: 8px 18px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px; /* Font size bada diya */
+  transition: all 0.3s ease-in-out;
+  display: inline-block;
+}
+
+.logout-btn:hover {
+  background: darkred;
+  transform: translateY(-2px); /* Thoda halka hover effect */
+  box-shadow: 0px 5px 10px rgba(255, 0, 0, 0.3); /* Subtle shadow */
+}
+
+
+
+@keyframes popUp {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+  /* Footer Css */
+ /* Footer */
+ .footer {
+    background: #111; /* Dark background */
+    color: #fff;
+    padding: 50px 0;
+  }
+  
+  .footer a {
+    text-decoration: none;
+    color: #ddd;
+    transition: color 0.3s ease;
+  }
+  
+  .footer a:hover {
+    color: #ff3f6c;
+  }
+  
+  .footer h6 {
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+  
+  .footer ul {
+    padding-left: 0;
+  }
+  
+  .footer ul li {
+    margin-bottom: 5px;
+  }
+  
+  .footer ul li a {
+    font-size: 14px;
+  }
+  
+  /* Newsletter Section */
+  .newsletter-section {
+    background: #111; /* Dark background */
+    padding: 20px 0;
+    color: white;
+  }
+  
+  .newsletter-section .form-control {
+    border-radius: 5px;
+    padding: 10px;
+  }
+  
+  .newsletter-section .btn-danger {
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+  }
+  
+  .newsletter-section .social-icon {
+    display: inline-block;
+    margin: 0 8px;
+    color: #777;
+    font-size: 20px;
+    transition: color 0.3s ease;
+  }
+  
+  .newsletter-section .social-icon:hover {
+    color: white;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .newsletter-section .col-lg-5,
+    .newsletter-section .col-lg-2 {
+      text-align: center;
+    }
+  
+    .newsletter-section .d-flex {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .newsletter-section .form-control {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+  
+    .footer .col-lg-3 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+  }
+  
+  /* FOoter css end  */
+  

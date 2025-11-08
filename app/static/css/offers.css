@@ -1,0 +1,457 @@
+/* Banner Section CSS  */
+#offerCarousel {
+    margin-bottom: 40px;
+}
+#offerCarousel .carousel-inner img {
+    height: 500px; /* Adjust height as needed */
+    object-fit: cover;
+}
+
+#offerCarousel .carousel-control-prev-icon,
+#offerCarousel .carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    border-radius: 50%; 
+    padding: 10px;
+}
+
+#offerCarousel .carousel-control-prev,
+#offerCarousel .carousel-control-next {
+    width: 5%;
+}
+
+
+/* Fade-in Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Banner Section CSS end */
+
+/* Offer Section Styling */
+.offer-section {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+.offer-card {
+    position: relative;
+    width: 30%;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.offer-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.offer-card:hover {
+    transform: translateY(-5px);
+}
+
+.offer-content {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.offer-content h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.offer-content p {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.shop-btn {
+    display: inline-block;
+    background-color: #faa94d;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    text-decoration: none; /* Remove underline */
+}
+
+.shop-btn:hover {
+    background-color: #ebac0d;
+}
+/* Offer Section Ends  */
+
+/* Card Section Css */
+/* Seasonal Collection Section */
+.seasonal-collection {
+    background: linear-gradient(to right, #f5f5f5, #e8e8e8); /* Light gradient for luxury feel */
+    padding: 100px 0;
+    text-align: center;
+  }
+  
+  .section-title {
+    color: #333;
+    font-size: 36px;
+    margin-bottom: 50px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  
+  .collection-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+  }
+  
+  .collection-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    width: 360px;
+    height: 420px;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.1);
+  }
+  
+  .collection-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  
+  .collection-item:hover img {
+    transform: scale(1.05);
+  }
+  
+  .collection-content {
+    position: absolute;
+    bottom: 40px;
+    left: 20px;
+    color: #fff;
+  }
+  
+  .collection-content h3 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #222;
+  }
+  
+  .collection-btn {
+    display: inline-block;
+    background: #f5a00d; /* Premium Gold Color */
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s ease;
+  }
+  
+  .collection-btn:hover {
+    background: #333;
+    color: white;
+  }
+
+
+/* Countdown Timer Section */
+.countdown-section {
+    background-color: #000; /* Black background */
+    padding: 80px 0;
+    text-align: center;
+}
+
+.countdown-title {
+    font-size: 34px;
+    color: #f55438; /* Gold color */
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.countdown-subtitle {
+    font-size: 18px;
+    color: #f55438;
+    margin-bottom: 40px;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.time-box {
+    background: #1a1a1a; /* Dark gray background */
+    padding: 20px;
+    border-radius: 12px;
+    min-width: 100px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.5); /* Stronger shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.time-box span {
+    display: block;
+    font-size: 34px;
+    font-weight: 600;
+    color: #fc6023; /* Gold color */
+}
+
+.time-box p {
+    font-size: 16px;
+    margin-top: 6px;
+    color: #aaa;
+}
+
+.time-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.7);
+}
+
+.countdown-btn {
+    display: inline-block;
+    background: #eb2a10; /* Gold color */
+    color: #000;
+    padding: 14px 32px;
+    margin-top: 20px;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.countdown-btn:hover {
+    background: #f72904;
+    color: #fff;
+}
+/* Countdown Timer Section End*/
+  
+/* Best-Selling Section */
+/* Selling Products Section */
+.selling-products {
+    background-color: #f9f9f9;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 32px;
+    color: #f5c62b;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.product-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Gap reduce kiya */
+    flex-wrap: wrap;
+}
+
+.product-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    width: 250px; /* Fixed width for alignment */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px; /* Same height for all images */
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    font-size: 16px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.add-to-cart-btn {
+    display: inline-block;
+    background-color: #D4AF37;
+    color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #B8860B;
+    transform: translateY(-3px);
+}
+
+/* Styling sec css end */
+
+/* VIP/Member-Only Offers Section */
+.vip-offers {
+    background: #0f0f0f;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.vip-title {
+    font-size: 36px;
+    color: #ffd700;
+    margin-bottom: 40px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.vip-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.vip-card {
+    background: #1c1c1c;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 320px;
+    height: 420px;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.vip-card img {
+    width: 100%;
+    height: 60%;
+    object-fit: cover;
+}
+
+.vip-content {
+    padding: 20px;
+    color: #fff;
+    text-align: left;
+}
+
+.vip-content h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #ffd700;
+}
+
+.vip-content p {
+    font-size: 16px;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.vip-btn {
+    display: inline-block;
+    background: #ffd700;
+    color: #0f0f0f;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 30px;
+    text-transform: uppercase;
+    transition: background 0.3s ease;
+    text-decoration: none;
+}
+
+.vip-btn:hover {
+    background: #b8860b;
+    color: white;
+}
+
+.vip-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* VIP Section ends */
+
+/* Brand Collaboration Section */
+.brand-collab {
+    background-color: #fff;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.collab-title {
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 40px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.collab-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.collab-card {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 12px;
+    width: 160px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.collab-card img {
+    max-width: 100%;
+    max-height: 60px;
+    object-fit: contain;
+}
+
+.collab-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Brand Collaboration Section ends */

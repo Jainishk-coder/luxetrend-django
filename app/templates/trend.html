@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+.trend-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: transform 0.3s ease-in-out;
+  padding: 15px;  
+  margin: 10px; /* Thoda space dene ke liye */
+}
+
+.row {
+  margin: 0 auto;
+  padding-top: 20px; /* Thoda gap dene ke liye */
+}
+
+.trend-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.trend-card:hover {
+  transform: scale(1.05);
+}
+
+.trend-shop-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 20px;
+  background-color: red;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background 0.3s ease-in-out;
+}
+
+.trend-shop-btn:hover {
+  background-color: darkred;
+}
+    </style>
+</head>
+<body>
+    <!-- Trend Section  -->
+<div class="trending-container mt-5">
+    <h2 class="fw-bold">Trending This Week</h2>
+    <ul class="nav nav-tabs mt-3">
+      <li class="nav-item">
+        <a class="nav-link active" data-bs-toggle="tab" href="#trending-men">Men</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="tab" href="#trending-women">Women</a>
+      </li>
+    </ul>
+  
+  
+    <div class="tab-content mt-4">
+      <!-- Men Section -->
+      <div id="trending-men" class="tab-pane fade show active">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="trend-card">
+              <img src="/static/images/luxury shirt.png" class="img-fluid rounded" />
+            </div>
+            <p class="text-center mt-2">Luxury Shirt</p>
+            <p class="text-center fw-bold">₹989.00 <span class="text-muted text-decoration-line-through">$120.00</span></p>
+            <div class="text-center">
+              <a href="{% url 'product_page' category='men' %}" class="trend-shop-btn">Shop Now</a>
+            </div>
+          </div>
+  
+          <div class="col-md-3">
+            <div class="trend-card">
+              <img src="/static/images/blazer 1.jpg" class="img-fluid rounded" />
+            </div>
+            <p class="text-center mt-2">Luxury Blazer</p>
+            <p class="text-center fw-bold">
+              ₹999.00
+              <span class="text-muted text-decoration-line-through">$120.00</span>
+            </p>
+            <div class="text-center">
+              <a
+                href="{% url 'product_page' category='men' %}"
+                class="trend-shop-btn"
+                >Shop Now</a
+              >
+            </div>
+          </div>
+  
+          <div class="col-md-3">
+            <div class="trend-card">
+              <img
+                src="/static/images/green shirt1.png"
+                class="img-fluid rounded"
+              />
+            </div>
+            <p class="text-center mt-2">Premieum Green Shirt</p>
+            <p class="text-center fw-bold">
+              ₹999.00
+              <span class="text-muted text-decoration-line-through">$120.00</span>
+            </p>
+            <div class="text-center">
+              <a
+                href="{% url 'product_page' category='men' %}"
+                class="trend-shop-btn"
+                >Shop Now</a
+              >
+            </div>
+          </div>
+  
+          <div class="col-md-3">
+            <div class="trend-card">
+              <img
+                src="/static/images/green tshirt2.png"
+                class="img-fluid rounded"
+              />
+            </div>
+            <p class="text-center mt-2">Luxury Green Tshirt</p>
+            <p class="text-center fw-bold">
+              ₹999.00
+              <span class="text-muted text-decoration-line-through">$120.00</span>
+            </p>
+            <div class="text-center">
+              <a
+                href="{% url 'product_page' category='men' %}"
+                class="trend-shop-btn"
+                >Shop Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Women Section -->
+      <div id="trending-women" class="tab-pane fade">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="trend-card">
+              <img
+                src="/static/images/Denim Button Skirt.png"
+                class="img-fluid rounded"
+              />
+            </div>
+            <p class="text-center mt-2">Denim Button Skirt</p>
+            <p class="text-center fw-bold">
+              ₹999.00
+              <span class="text-muted text-decoration-line-through">$120.00</span>
+            </p>
+            <div class="text-center">
+              <a
+                href="{% url 'product_page' category='women' %}"
+                class="trend-shop-btn"
+                >Shop Now</a
+              >
+            </div>
+          </div>
+  
+          <div class="col-md-3">
+            <div class="trend-card">
+              <img
+                src="/static/images/Denim jeggings.png"
+                class="img-fluid rounded"
+              />
+            </div>
+            <p class="text-center mt-2">Denim jeggings</p>
+            <p class="text-center fw-bold">
+              ₹999.00
+              <span class="text-muted text-decoration-line-through">$120.00</span>
+            </p>
+            <div class="text-center">
+              <a
+                href="{% url 'product_page' category='women' %}"
+                class="trend-shop-btn"
+                >Shop Now</a
+              >
+            </div>
+          </div>
+  
+          <div class="col-md-3">
+            <div class="trend-card">
+              <img
+                src="/static/images/Floral Long Skirt.png"
+                class="img-fluid rounded"
+              />
+            </div>
+            <p class="text-center mt-2">Floral Long Skirt</p>
+            <p class="text-center fw-bold">
+              ₹999.00
+              <span class="text-muted text-decoration-line-through">$120.00</span>
+            </p>
+            <div class="text-center">
+              <a
+                href="{% url 'product_page' category='women' %}"
+                class="trend-shop-btn"
+                >Shop Now</a
+              >
+            </div>
+          </div>
+  
+          <div class="col-md-3">
+            <div class="trend-card">
+              <img
+                src="/static/images/Sleeveless Crop.png"
+                class="img-fluid rounded"
+              />
+            </div>
+            <p class="text-center mt-2">Sleeveless Crop</p>
+            <p class="text-center fw-bold">
+              ₹999.00
+              <span class="text-muted text-decoration-line-through">$120.00</span>
+            </p>
+            <div class="text-center">
+              <a
+                href="{% url 'product_page' category='women' %}"
+                class="trend-shop-btn"
+                >Shop Now</a
+              >
+            </div>
+          </div>
+        </div>
+  
+      </div>
+    </div>
+  
+</body>
+</html>

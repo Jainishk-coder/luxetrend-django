@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <h1>Order History</h1>
+
+    {% if orders %}
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Total Amount</th>
+            </tr>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.created_at }}</td>
+                <td>
+                    <ul>
+                        {% for item in order.orderitem_set.all %}
+                            <li>{{ item.product.name }} (x{{ item.quantity }}) - ${{ item.price }}</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+                <td>${{ order.total_amount }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No orders placed yet.</p>
+    {% endif %}
+
+    <a href="{% url 'product_page' %}"><button>Back to Products</button></a>
+</body>
+</html>

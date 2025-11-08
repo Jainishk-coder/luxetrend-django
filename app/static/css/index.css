@@ -1,0 +1,513 @@
+
+/* Sale Banner */
+/* Sale Banner Styling */
+.sale-banner {
+    background-color: #222; /* Dark Grey for premium look */
+    color: #fff;
+    padding: 6px 0; /* Reduced padding to make it smaller */
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Sale Banner Text */
+.sale-banner span {
+    margin-right: 10px;
+    font-weight: 500;
+}
+
+/* Shop Now Button in Sale Banner */
+.sale-banner .shop-now {
+    background-color: #ff3f6c; /* Red color for better visibility */
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 3px;
+    transition: all 0.3s ease-in-out;
+    display: inline-block;
+}
+
+.sale-banner .shop-now:hover {
+    background-color: white;
+    color: #ff3f6c;
+    border: 2px solid #ff3f6c;
+}
+
+/* Hero Section Styling */
+#hero-carousel {
+    overflow: hidden;
+}
+
+/* Hero section ka carousel (Safe rakho) */
+#hero-carousel .carousel-inner {
+    height: auto;
+}
+
+.hero-slide {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* Default text styling */
+.hero-text {
+    position: absolute;
+    z-index: 10;
+    text-align: left;
+    transform: translateY(-50%);
+}
+
+/* Men's Fashion (hero-banner-img.webp) */
+.hero-slide[style*="hero-banner-img.webp"] .hero-text {
+    top: 50%;
+    left: 5%;
+    color: black !important;
+}
+
+/* Women's Fashion (woman fashion.jpg) */
+.hero-slide[style*="woman fashion.jpg"] .hero-text {
+    top: 50%;
+    left: 5%;
+    color: white !important;
+}
+
+/* Seasonal Fashion (seasonal fashion.jpg) */
+.hero-slide[style*="seasonal fashion.jpg"] .hero-text {
+    top: 40%; /* Thoda upar */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: black !important;
+}
+
+/* Button Styling */
+.hero-shop-now {
+    background-color: #ffb400;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    display: inline-block;
+    transition: all 0.3s ease-in-out;
+}
+
+.hero-shop-now:hover {
+    background-color: #fff;
+    color: #000;
+    border: 2px solid #ffb400;
+}
+
+/* Smooth Fade-up Animation */
+.carousel-item .fade-up {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.7s ease-in-out;
+}
+
+.carousel-item.active .fade-up {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-text h1, 
+.hero-text h4, 
+.hero-text p, 
+.hero-text .hero-shop-now {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.5s ease;
+}
+
+.carousel-item.active .hero-text h1, 
+.carousel-item.active .hero-text h4, 
+.carousel-item.active .hero-text p, 
+.carousel-item.active .hero-shop-now {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Grid Css */
+.category-container {
+    display: flex;
+    justify-content: center;
+    gap: 50px;/* Spacing between images */
+    padding: 50px 20px;
+    flex-wrap: wrap; /* Makes it responsive */
+}
+
+.category {
+    position: relative;
+    width: 100%;
+    max-width: 350px; /* Adjust width */
+    height: 300px;
+    overflow: hidden;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.category img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image fills container properly */
+    transition: transform 0.5s ease;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 20px;
+    color: white;
+    text-align: center;
+    transition: height 0.4s ease-in-out;
+}
+
+.grid-shop-now {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    color: #FFD700;
+    text-decoration: none;
+    font-weight: bold;
+    padding-top: 5px;
+}
+
+/* Hover Effect */
+.category:hover .overlay {
+    height: 60%;
+}
+
+.category:hover .grid-shop-now {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.category:hover img {
+    transform: scale(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .category-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .category {
+        max-width: 45%; /* 2 in a row on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .category {
+        max-width: 100%; /* 1 in a row on mobile */
+    }
+}
+
+/* Grid Css End */
+
+/* Trend Section CSs */
+
+.product-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.hover-icons {
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    transition: bottom 0.3s ease-in-out;
+}
+
+.product-card:hover .hover-icons {
+    bottom: 10px;
+}
+
+.hover-icons a {
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Customer Css */
+
+.testimonial-section {
+    text-align: center;
+    padding: 60px 0;
+    background-color: #fdf6e3; /* Light Beige Background */
+}
+
+.testimonial-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.testimonial-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    margin: 10px;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
+.testimonial-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: #555;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.testimonial-name {
+    font-weight: bold;
+    font-size: 18px;
+    color: #222;
+}
+
+.testimonial-role {
+    font-size: 14px;
+    color: #777;
+}
+
+
+/* You May like */
+.you-may-like {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.section-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+    padding: 10px;
+    position: relative;
+}
+
+.product-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.1);
+}
+
+/* ✅ Trending This Week Style Hover Effect */
+.hover-icons {
+    position: absolute;
+    bottom: -50px;  /* Hide icons initially */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    transition: all 0.4s ease-in-out;
+    opacity: 0;
+}
+
+.product-card:hover .hover-icons {
+    bottom: 20px; /* Bring icons up */
+    opacity: 1;
+}
+
+.hover-icons a {
+    background: #fff;
+    color: #333;
+    padding: 8px;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease-in-out;
+}
+
+.hover-icons a:hover {
+    background: #e60023;
+    color: #fff;
+}
+
+/* ✅ Price & Old Price Fix */
+.price {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 14px;
+    margin-left: 5px;
+}
+
+
+/* New Section Css */
+.latest-news {
+    background-color: #f9f9f9;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: bold;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: "";
+    width: 60px;
+    height: 3px;
+    background: red;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.news-item {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.news-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.news-img {
+    transition: transform 0.3s ease-in-out;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.news-item:hover .news-img {
+    transform: scale(1.05);
+}
+
+.news-content {
+    padding: 15px;
+}
+
+.news-title a {
+    text-decoration: none;
+    color: #333;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.news-title a:hover {
+    color: red;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: red;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.read-more:hover {
+    color: black;
+    transform: translateX(5px);
+}
+
+.news-desc {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Sec Css */
+.delivery-section {
+    padding: 40px 0;
+    background-color: #f8f9fa;
+    text-align: center;
+  }
+  
+  .animate {
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeInUp 1s ease-out forwards;
+    animation-play-state: paused; /* Start paused */
+  }
+  
+  /* Scroll hone pe animation active hoga */
+  @media (prefers-reduced-motion: no-preference) {
+    .delivery-section:hover .animate,
+    .delivery-section:focus-within .animate {
+      animation-play-state: running;
+    }
+  }
+  
+  /* Keyframes for Smooth Fade-In */
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Delayed staggered effect */
+  .animate:nth-child(1) { animation-delay: 0.1s; }
+  .animate:nth-child(2) { animation-delay: 0.3s; }
+  .animate:nth-child(3) { animation-delay: 0.5s; }
+  .animate:nth-child(4) { animation-delay: 0.7s; }

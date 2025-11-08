@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Sign Up</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      body {
+        background: #f8f8f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        animation: fadeInBg 1s ease-in-out;
+      }
+
+      @keyframes fadeInBg {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .container {
+        background: white;
+        width: 500px;
+        padding: 50px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        animation: slideIn 0.8s ease-in-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateY(-20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      h2 {
+        font-size: 34px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+        color: #222;
+        text-transform: uppercase;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+        animation: floatText 1s ease-in-out;
+      }
+
+      @keyframes floatText {
+        from {
+          transform: translateY(-10px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      p {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 15px;
+      }
+
+      .input-box {
+        width: 100%;
+        margin: 15px 0;
+        text-align: left;
+      }
+
+      label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #333;
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .input-box input {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      .input-box input:focus {
+        border-color: red;
+        box-shadow: 0 0 8px rgba(255, 0, 0, 0.3);
+        transform: scale(1.02);
+      }
+
+      .forgot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        margin-bottom: 15px;
+      }
+
+      .forgot a {
+        color: red;
+        text-decoration: none;
+      }
+
+      .forgot a:hover {
+        text-decoration: underline;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 6px;
+        background: red;
+        color: white;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0px 5px 15px rgba(255, 0, 0, 0.3);
+      }
+
+      .btn:hover {
+        background: darkred;
+        transform: translateY(-3px);
+        box-shadow: 0px 10px 20px rgba(255, 0, 0, 0.4);
+      }
+
+      .signup {
+        font-size: 13px;
+        margin-top: 15px;
+      }
+
+      .signup a {
+        color: red;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      .signup a:hover {
+        text-decoration: underline;
+      }
+
+      .checkbox {
+        display: flex;
+        align-items: center;
+      }
+
+      .checkbox input {
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Login</h2>
+      <p>Enter your details to access your account</p>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="input-box">
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required />
+        </div>
+
+        <div class="input-box">
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+
+        <div class="forgot">
+          <div class="checkbox">
+            <input type="checkbox" name="remember_me" /> Keep Me Logged In
+          </div>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+
+        <p class="signup">
+          Don’t have an account? <a href="{% url 'register' %}">Register</a> here
+        </p>
+      </form>
+    </div>
+  </body>
+</html>

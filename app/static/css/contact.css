@@ -1,0 +1,219 @@
+
+/* General Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* Section Title */
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    position: relative;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Contact Section */
+.contact-section {
+    padding: 50px 0;
+}
+
+/* Contact Form Box */
+.contact-form {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    animation: fadeInLeft 1.5s ease-in-out;
+}
+
+/* Contact Form Fields */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease-in-out;
+    animation: fadeInUp 1s ease-in-out;
+}
+
+/* Form Fields Hover Effect */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #ff0000;
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.3);
+}
+
+/* Submit Button */
+.contact-form button {
+    background-color: #ff0000;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    border-radius: 5px;
+    transition: all 0.3s ease-in-out;
+    animation: fadeInUp 1.2s ease-in-out;
+}
+
+.contact-form button:hover {
+    background-color: #cc0000;
+}
+
+/* Contact Info Box */
+.contact-info {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    animation: fadeInRight 1.5s ease-in-out;
+}
+
+/* Map Styling */
+.map-container {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    animation: fadeInRight 1.5s ease-in-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+/* Why Choose Us */
+.why-choose-us .choose-card {
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+}
+.why-choose-us .choose-card:hover {
+  transform: scale(1.05);
+}
+
+/* FAQ Section Styling */
+.faq-section {
+  padding: 60px 0;
+  background: #fff;
+  text-align: center;
+}
+
+.faq-heading {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #ff3b3b;
+  text-transform: uppercase;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* FAQ Item Styling */
+.faq-item {
+  background: #f8f8f8;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #ddd;
+  transition: 0.3s;
+}
+
+/* Hide checkbox */
+.faq-item input {
+  display: none;
+}
+
+/* FAQ Question Styling */
+.faq-question {
+  display: block;
+  padding: 15px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fff;
+  color: #333;
+  transition: 0.3s;
+}
+
+/* Hover Effect */
+.faq-question:hover {
+  background: #ff3b3b;
+  color: #fff;
+}
+
+/* Answer Styling (Initially Hidden) */
+.faq-answer {
+  padding: 0 15px;
+  font-size: 16px;
+  background: #fff;
+  color: #555;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+}
+
+/* When Checkbox is Checked, Show Answer */
+.faq-item input:checked + .faq-question + .faq-answer {
+  max-height: 300px;
+  padding: 15px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+      opacity: 0;
+      transform: translateY(20px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+/* Call to Action */
+.call-to-action {
+  background: linear-gradient(to right, #ff4b5c, #d62c3f);
+  color: white;
+}
+.call-to-action .btn {
+  background: white;
+  color: #d62c3f;
+  font-weight: bold;
+}
+.call-to-action .btn:hover {
+  background: black;
+  color: white;
+}

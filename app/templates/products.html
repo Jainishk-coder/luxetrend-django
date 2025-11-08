@@ -1,0 +1,281 @@
+{% extends 'master.html' %} {% block body %} {% load static %}
+<style>
+  /* General Styling */
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shop-heading {
+    text-align: center;
+    margin: 30px 0;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #333;
+  }
+
+  /* Category Wrapper */
+  .category-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .category {
+    width: 45%;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    position: relative;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    border-radius: 12px;
+  }
+
+  .category.men {
+    background-image: url("/static/images/men collection.jpg");
+  }
+  .category.men h2 {
+    padding-right: 200px;
+    font-weight: bold;
+  }
+  .category.women {
+    background-image: url("/static/images/women collection.jpg");
+  }
+  .category.women h2 {
+    padding-right: 200px;
+    font-weight: bold;
+  }
+
+  .category:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .category a {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+  }
+  .category a.active {
+    background-color: rgba(255, 99, 71, 0.9); /* Tomato color */
+  }
+
+  .category a:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+  }
+
+  .product-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  justify-content: center;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  text-align: center;
+  padding: 15px;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  height: 100%;
+}
+
+/* Image Wrapper - Fixed Size */
+.image-wrapper {
+  width: 100%;
+  height: 250px; /* Fixed height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f8f8f8; /* Light gray bg for better look */
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures all images fit properly */
+  transition: transform 0.3s ease-in-out;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+/* Text Styling */
+h3 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin: 10px 0;
+}
+
+p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+/* Button Styling */
+button {
+  background: #e63946;
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.3s ease-in-out;
+}
+
+button:hover {
+  background: #c72c3f;
+}
+
+  /* Popup Animation */
+  .popup {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    animation: fadeInOut 2s ease-in-out;
+    text-align: center;
+    width: 250px;
+  }
+
+  .popup img {
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+  }
+
+  @keyframes fadeInOut {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    20% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    80% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+</style>
+<div class="shop-container">
+  <!-- Heading -->
+  <h1 class="shop-heading">Explore Our Collection</h1>
+
+  <div class="category-wrapper">
+    <!-- Men Section -->
+    <div class="category men" onclick="showSection('men')">
+      <h2>Men's Collection</h2>
+      <a
+        href="{% url 'product_page' 'men' %}"
+        class="{% if selected_category == 'men' %}active{% endif %}"
+        >Shop Now →</a
+      >
+    </div>
+
+    <!-- Women Section -->
+    <div class="category women" onclick="showSection('women')">
+      <h2>Women's Collection</h2>
+      <a
+        href="{% url 'product_page' 'women' %}"
+        class="{% if selected_category == 'women' %}active{% endif %}"
+        >Shop Now →</a
+      >
+    </div>
+  </div>
+</div>
+
+<div class="product-container">
+  {% for product in products %}
+  <div class="product-card">
+    
+    <div class="image-wrapper">
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image"/>
+    </div>
+    
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.description }}</p>
+    <p>Price: ${{ product.price }}</p>
+
+    <form action="{% url 'add_to_cart' product.id %}" method="POST">
+      {% csrf_token %}
+      <button type="submit" onclick="showPopup('{{ product.name }}', '{{ product.image.url }}')">
+        Add to Cart
+      </button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Popup Notification -->
+<div id="popup" class="popup">
+  <img id="popup-image" src="" alt="Product Image" />
+  <p id="popup-text"></p>
+</div>
+
+<script>
+  function showPopup(productName, productImage) {
+    let popup = document.getElementById("popup");
+    document.getElementById("popup-image").src = productImage;
+    document.getElementById("popup-text").innerText =
+      productName + " successfully added to cart!";
+    popup.style.display = "block";
+    setTimeout(() => {
+      popup.style.display = "none";
+    }, 2000);
+  }
+
+  function showSection(section) {
+    if (section === "men") {
+      document.getElementById("men-section").style.display = "flex";
+      document.getElementById("women-section").style.display = "none";
+    } else {
+      document.getElementById("men-section").style.display = "none";
+      document.getElementById("women-section").style.display = "flex";
+    }
+  }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+{% endblock %}

@@ -1,0 +1,175 @@
+{% extends 'master.html' %}
+
+
+
+
+{% block body %} 
+
+{% load static %}
+<style>
+/* Final Payment Page Styles - Premium Look with Animations */
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f5f0;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.final-payment-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+  background: white;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 15px;
+  animation: slideUp 0.6s ease-in-out;
+  transition: all 0.4s ease-in-out;
+}
+
+.final-payment-container:hover {
+  transform: scale(1.02);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.final-payment-heading {
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: #222;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.final-payment-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+.final-payment-table th, .final-payment-table td {
+  padding: 14px;
+  text-align: center;
+}
+
+.final-payment-table th {
+  background-color: #ff5f5f;
+  color: white;
+  font-weight: bold;
+  border-bottom: 3px solid #e04d4d;
+}
+
+.final-payment-table td {
+  border-bottom: 1px solid #ddd;
+}
+
+.final-payment-image {
+  width: 80px;
+  height: auto;
+  border-radius: 10px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.final-payment-image:hover {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.final-payment-total {
+  text-align: center;
+  font-size: 24px;
+  margin-top: 20px;
+  color: #333;
+}
+
+.final-payment-btn {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  margin: 20px auto;
+  padding: 12px 24px;
+  font-size: 18px;
+  font-weight: bold;
+  text-transform: uppercase;
+  background: #ff5f5f;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0px 6px 15px rgba(255, 95, 95, 0.3);
+  animation: bounce 1.5s infinite ease-in-out;
+}
+
+.final-payment-btn:hover {
+  background: white;
+  color: #ff5f5f;
+  transform: scale(1.1);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@media (max-width: 768px) {
+  .final-payment-container {
+    width: 95%;
+    padding: 15px;
+  }
+  .final-payment-table th, .final-payment-table td {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .final-payment-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+
+</style>
+<div class="final-payment-container">
+    <h2 class="final-payment-heading">Final Payment</h2>
+    <table class="final-payment-table">
+        <tr>
+            <th>Product</th>
+            <th>Image</th>
+            <th>Quantity</th>
+            <th>Price</th>
+        </tr>
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td><img src="{{ item.product.image.url }}" class="final-payment-image"></td>
+            <td>{{ item.quantity }}</td>
+            <td>${{ item.total_price }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3 class="final-payment-total">Total Amount: ${{ total_amount }}</h3>
+    <button class="final-payment-btn" onclick="confirmPayment()">Confirm Payment</button>
+
+    <script>
+        function confirmPayment() {
+            if (confirm("Are you sure you want to confirm the payment?")) {
+                window.location.href = "{% url 'payment_page' %}";
+            }
+        }
+    </script>
+</div>
+
+{% endblock %}
